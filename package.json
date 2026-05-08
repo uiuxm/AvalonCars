@@ -1,0 +1,20 @@
+{
+  "name": "avalonluxecars",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "axios": "^1.14.0",
+    "express": "^5.2.1",
+    "multer": "^2.1.1",
+    "node-cron": "^4.2.1",
+    "node-fetch": "^2.7.0",
+    "ssh2-sftp-client": "^12.1.1"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "Avalon Luxe Cars Inventory and iVendi Sync"
+}

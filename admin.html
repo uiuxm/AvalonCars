@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Avalon Admin | Inventory</title>
+    <style>
+        :root {
+            --brand-color: #ffb602;
+            --brand-hover: #e5a302;
+            --bg-dark: #111;
+            --card-bg: #222;
+        }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg-dark); color: white; padding: 40px; }
+        h1 { margin-bottom: 30px; border-bottom: 2px solid var(--brand-color); display: inline-block; padding-bottom: 10px; }
+        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .car-card { background: var(--card-bg); border-radius: 12px; overflow: hidden; position: relative; border: 1px solid #333; }
+        .car-card img { width: 100%; height: 180px; object-fit: cover; }
+        .car-info { padding: 15px; }
+        .car-info strong { display: block; font-size: 1.1em; margin-bottom: 5px; }
+        .car-info span { color: var(--brand-color); font-weight: bold; font-size: 1.2em; }
+        .add-btn-placeholder { border: 2px dashed #444; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 260px; cursor: pointer; color: #888; text-decoration: none; border-radius: 12px; }
+        .add-btn-placeholder:hover { border-color: var(--brand-color); color: var(--brand-color); }
+        .actions { display: flex; gap: 5px; padding: 0 15px 15px; }
+        .btn-edit { flex: 1; background: #444; color: white; border: none; padding: 8px; border-radius: 4px; cursor: pointer; text-decoration: none; text-align: center; font-size: 0.8em; }
+        .btn-delete { flex: 1; background: #822; color: white; border: none; padding: 8px; border-radius: 4px; cursor: pointer; font-size: 0.8em; }
+        .btn-edit:hover { background: var(--brand-color); color: #111; }
+    </style>
+</head>
+<body>
+    <h1>Inventory Management</h1>
+    <button onclick="downloadBackup()" style="
+    margin-bottom: 20px;
+    padding: 10px 15px;
+    background: #444;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+">
+    Download Backup
+</button>
+    <div class="grid" id="inventory">
+        <a href="/admin/add" class="add-btn-placeholder"><span>+</span><p>Add New Vehicle</p></a>
+    </div>
+
+    <script>
+        async function loadInventory() {
+            const res = await fetch('/api/stock');
+            const cars = await res.json();
+            const container = document.getElementById('inventory');
+            cars.forEach(car => {
+                const card = document.createElement('div');
+                card.className = 'car-card';
+                card.innerHTML = `
+                    <img src="${car.images[0]}" alt="Car">
+                    <div class="car-info">
+                        <strong>${car.make} ${car.model}</strong>
+                        <span>£${car.price.toLocaleString()}</span>
+                        <p style="font-size:0.8em; color:#888; margin-top:5px;">Reg: ${car.id}</p>
+                    </div>
+                    <div class="actions">
+                        <a href="/admin/add?edit=${car.id}" class="btn-edit">Edit</a>
+                        <button class="btn-delete" onclick="deleteCar('${car.id}')">Delete</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+        async function deleteCar(id) {
+            if(!confirm('Delete this vehicle?')) return;
+            await fetch(`/api/admin/car/${id}`, { method: 'DELETE' });
+            location.reload();
+        }
+        loadInventory();
+
+
+
+        function downloadBackup() {
+    window.location.href = '/api/admin/download-stock';
+}
+    </script>
+</body>
+</html>

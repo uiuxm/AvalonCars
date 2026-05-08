@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<title>Vehicle Details - Avalon Luxe Cars</title>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/car.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" integrity="sha384-tViUnnbYAV00FLIhhi3v/dWt3Jxw4gZQcNoSCxCIFNJVCx7/D55/wXsrNIRANwdD" crossorigin="anonymous">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="description" content="Avalon Luxe Cars helps customers find, finance and purchase quality vehicles. Browse used cars, get car finance approved, or let us source the perfect car for your budget.">
+<meta name="keywords" content="Avalon Luxe Cars, vehicle sourcing UK, car finance UK, used cars for sale, car sourcing service, buy cars UK, car finance deals">
+<meta name="author" content="Avalon Luxe Cars">
+
+</head>
+
+<body>
+
+
+    
+<header class="navbar">
+
+<div class="burger" id="burger">
+<span></span>
+<span></span>
+<span></span>
+</div>
+
+<div class="logo"><a href="/home"><img src="/img/logo.svg" width="100px"></a></div>
+
+<nav class="nav-menu">
+<a href="/home">Home</a>
+<a href="/available-cars">Available cars</a>
+<a href="/sell-your-car">Sell your car</a>
+<a href="/premium-car-finder">Premium car finder</a>
+<a href="/services">Our services</a>
+</nav>
+
+<a href="/contact" class="contact-btn">Contact <i class="bi bi-arrow-right-circle"></i></a>
+
+</header>
+
+
+<div class="mobile-menu" id="mobileMenu">
+    <span class="mobile-close" id="mobileClose">×</span>
+    <a href="/home"><h2>Home</h2></a>
+    <a href="/available-cars"><h2>Available cars</h2></a>
+    <a href="/sell-your-car.html"><h2>Sell your car</h2></a>
+    <a href="/premium-car-finder"><h2>Premium car finder</h2></a>
+    <a href="/subscribe"><h2>Subscribe</h2></a>
+    <br><br>
+    <a href="/services">Our services</a>
+    <a href="tel:03301332704">Phone</a>
+    <a href="mailto:info@avalonluxecars.com">Email</a>
+    <a href="tel:07398129603">WhatsApp</a>
+    <a href="https://www.instagram.com/avalonluxecars/" target="_blank">Instagram</a>
+    <a href="https://www.facebook.com/share/1FtDKKzh3Y/?mibextid=wwXIfr" target="_blank">Facebook</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Unit+4+Rowhedge+Business+Park+Rowhedge+Colchester+CO5+7JH" target="_blank">
+  Find Us
+</a>
+<a href="/initial-disclosure">Initial Disclosure</a>
+</div>
+
+
+
+
+
+<main class="pb7 m7">
+
+
+
+<!-- Back to Stock Button Component -->
+<div class="back-stock-wrapper">
+    <a href="/available-cars" class="btn black outline back-stock-btn"><i class="bi bi-arrow-left"></i> Back to Stock</a>
+</div><br>
+   
+<div class="top-bracket">
+<!-- car gallery -->
+  <div class="car-gallery">
+    <div class="swiper mainSwiper">
+        <div class="swiper-wrapper" id="mainImages"></div>
+    </div>
+    <div class="swiper thumbSwiper">
+        <div class="swiper-wrapper" id="thumbImages"></div>
+    </div>
+</div>
+
+<!-- car details -->
+<div class="card">
+  <div>
+    <span class="sub label-grey">Vehicle</span>
+    <h1 id="carTitle">Loading...</h1><br>
+  </div>
+  <div>
+    <span class="sub label-grey">Price</span>
+    <p class="price">£<span id="carPrice"></span></p><br><br>
+  </div>
+  <div class="car-info detail-grid b-top b-bottom">
+      <p><strong class="label-grey">Mileage:</strong> <span id="carMileage"></span></p>
+      <p><strong class="label-grey">Transmission:</strong> <span id="carTrans"></span></p>
+      <p><strong class="label-grey">Fuel Type:</strong> <span id="carFuel"></span></p>
+      <!-- <p><strong class="label-grey">VIN:</strong> <span id="carVIN"></span></p> -->
+  </div>
+  <div class="car-info detail-grid b-bottom">
+      <p><strong class="label-grey">Engine Size:</strong> <span id="carEngine"></span></p>
+      <p><strong class="label-grey">Colour:</strong> <span id="carColour"></span></p>
+      <p><strong class="label-grey">Year:</strong> <span id="carYear"></span></p>
+  </div>
+  <div class="car-info detail-grid b-bottom">
+      <p><strong class="label-grey">Body:</strong> <span id="carBody"></span></p>
+  </div>
+  <div class="tab-slider" onclick="this.classList.toggle('active')">
+  <div class="link"><h1>Warranty</h1><i class="bi bi-plus"></i></div>
+  <div class="drawer-overlay">
+    <div class="drawer-content">
+      <i class="bi bi-x-lg close-drawer"></i>
+      <h2>Warranty</h2>
+      <hr>
+      <p class="m3">For added peace of mind, our vehicles can come with an extended warranty through Warranty Wise. This gives you protection beyond the standard coverage and helps safeguard you against unexpected repair costs after purchase.<br><br>We also offer flexible extended warranty packages through Warranty Wise, available from 6 up to 24 months. This allows you to choose a level of cover that suits your needs, helping protect your vehicle and keep you on the road with confidence.</p>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<div class="tab-slider" onclick="this.classList.toggle('active')">
+  <div class="link"><h1>Full description</h1><i class="bi bi-plus"></i></div>
+  
+  <div class="drawer-overlay">
+    <div class="drawer-content">
+      <i class="bi bi-x-lg close-drawer"></i>
+      <h2>Full description</h2>
+      <hr>
+      <p  class="m3" id="carDesc" style="text-transform: none;"></p>
+    </div>
+  </div>
+</div>
+  <a class="btn outline black">Contact</a>
+  <a class="btn solid" href="#finance" class="smooth-link">Finance now</a>
+</div>
+</div>
+
+<!-- Finance card -->
+<div class="card m5 p7 pb3" id="finance">
+  <div class="bottom-bracket">
+    <!-- <div><h1>Finance calculator</h1></div> -->
+    <div><h1>Finance calculator</h1>
+      <p class="p2">Use the finance calculator below to quickly work out a plan that suits your budget. Simply adjust the deposit, term, or monthly amount to see what works best for you in real time. It’s a fast and easy way to get a clear idea of your options before moving forward, with no obligation to proceed.</p>
+    </div>
+  </div>
+</div>
+
+    <!--Lenders: iVendi-->
+<div>
+<iframe 
+    width="100%"
+    height="1600"
+    src="https://newvehicle.com/widgets/lib/finance-comparator-convert/?username=avalonluxecars.com&quoteeUid=641fd2a6-bce4-4ddf-bcff-4763e5b9938a&class=Car&condition=used&vrm=YOUR_REG&cashPrice=YOUR_PRICE&currentOdometerReading=YOUR_MILEAGE&vehicleImageUrl=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2F8%2F89%2FTransparent_square.svg" 
+    id="iv-finance-widget" 
+    name="iv-finance-widget"
+    style="border:none;"
+    scrolling="no">
+</iframe> 
+</div>
+
+    <!--Lenders: iVendi-->
+
+
+
+<!-- Finance calculator card -->
+<!-- <div class="card shade" style="margin-bottom: 0;">
+  <div class="bottom-bracket">
+    <div>
+      <h1>Finance Calculator</h1>
+      <p class="p2">Adjust criteria and explore lenders for potential payments or loan structures.</p>
+      <div class="tab-btns p3">
+          <button class="tab-btn active" data-tab="personal">Personal Finance</button>
+          <button class="tab-btn" data-tab="business">Business Finance</button>
+      </div>
+    </div>
+
+    <div>
+      <div id="personal" class="tab-content" style="display:block">
+          <label>Deposit (£)</label>
+          <input type="range" id="rangeDepP" min="0" max="30000" step="500" value="5000">
+          <input type="number" id="numDepP" value="5000">
+
+          <label>Annual Mileage</label>
+          <input type="range" id="rangeMilP" min="5000" max="30000" step="1000" value="10000">
+          <input type="number" id="numMilP" value="10000">
+
+          <label>Term (Months)</label>
+          <select id="termP">
+              <option value="24">24</option><option value="36">36</option><option value="48" selected>48</option><option value="60">60</option>
+          </select>
+          <button class="calc-btn" id="btnP">Update Personal Quote</button>
+      </div>
+
+      <div id="business" class="tab-content">
+          <label>Deposit (£)</label>
+          <input type="range" id="rangeDepB" min="0" max="30000" step="500" value="5000">
+          <input type="number" id="numDepB" value="5000">
+
+          <label>Annual Mileage</label>
+          <input type="range" id="rangeMilB" min="5000" max="30000" step="1000" value="10000">
+          <input type="number" id="numMilB" value="10000">
+
+          <label>Term (Months)</label>
+          <select id="termB">
+              <option value="36">36</option><option value="48" selected>48</option>
+          </select>
+          <button class="calc-btn" id="btnB">Update Business Quote</button>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<!-- Lenders card -->
+<!-- <div class="card shade">
+  <div class="bottom-bracket">
+    <div>
+      <h1>Available lenders</h1>
+      <p class="p2">View lenders offering finance including monthly payments, APR rates, and terms.</p>
+    </div>
+    <div class="lenders">
+      <h3>Lending options</h3>
+      <div id="resOutput">Update the calculator for rates.</div>
+    </div>
+  </div>
+</div> -->
+
+<!-- Delivery card -->
+<div class="card m5 p7 pb7">
+  <div class="bottom-bracket">
+    <div><h1>Delivery</h1></div>
+    <div>
+      <h3>We can deliver to you</h3>
+      <p class="p2">We offer convenient nationwide delivery so you can purchase your vehicle from anywhere in the UK. Once your order is confirmed, we’ll arrange delivery directly to your home or chosen address. Delivery is charged at £2 per mile, with the first 25 miles completely free. This allows customers close to us to benefit from free local delivery while still offering a fair and transparent rate for longer distances.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Disclaimers card -->
+<div class="card b-top m5 p7 pb7">
+  <div class="bottom-bracket">
+    <div><h1>Disclaimers</h1></div>
+    <div>
+      <h3>Important information</h3>
+      <p class="p2">All vehicles advertised by Avalon Luxe Cars are subject to availability and may be withdrawn from sale at any time. While every effort is made to ensure the accuracy of vehicle descriptions, specifications, mileage, and pricing, details may occasionally vary. Customers are advised to verify all information and satisfy themselves as to the condition and specification of the vehicle before purchase. Warranty options and delivery services are subject to separate terms and conditions.</p>
+    </div>
+  </div>
+</div>
+
+</main>
+
+
+
+<footer>
+
+<div class="footer-top">
+
+<div class="footer-logo"><a href="/home"><img src="/img/logo.svg" width="100px"></a></div>
+
+<div class="footer-links">
+<a href="/home">Home</a>
+<a href="tel:03301332704">Phone</a>
+<a href="mailto:info@avalonluxecars.com">Email</a>
+<a href="tel:07398129603">Whatsapp</a>
+<a href="/premium-car-finder">Premium car finder</a>
+  <a href="https://www.google.com/maps/search/?api=1&query=Unit+4+Rowhedge+Business+Park+Rowhedge+Colchester+CO5+7JH" target="_blank">
+  Find Us
+</a>
+<a href="/initial-disclosure">Initial Disclosure</a>
+</div>
+
+
+
+
+<div class="footer-social">
+<a href="https://www.instagram.com/avalonluxecars/" target="_blank"><i class="bi bi-instagram"></i></a>
+<a href="https://www.facebook.com/share/1FtDKKzh3Y/?mibextid=wwXIfr" target="_blank"><i class="bi bi-facebook"></i></a>
+<!-- <a href="#">X</a>
+<a href="#">YT</a> -->
+</div>
+
+</div>
+
+
+<div class="footer-bottom">
+
+<div class="sponsors">
+<span><img src="/img/paypal.png" width="50px"></span>
+<span><img src="/img/apple.png" width="50px"></span>
+<span><img src="/img/google.png" width="50px"></span>
+<span><img src="/img/mastercard.png" width="50px"></span>
+<span><img src="/img/fscs.png" width="50px"></span>
+</div>
+
+<div>
+<p class="footer-txt">
+<span>ICO Number: ZA718715</span>
+<span>VAT Number: 505779958</span>
+<span>Company Number:10628156</span>
+</p>
+<p>AVALON LUXE CARS LTD 10628156 are authorised and regulated by the Financial Conduct Authority, FRN: 1040938. You can check this on the Financial Services Register by visiting the FCA’s website at register.fca.org.uk. All finance is subject to status. Terms and conditions will apply. Applicants must be 18 years or over. We act as a credit
+broker and not a lender. AVALON LUXE CARS LTD is registered with the Information Commissioners Office under number: ZA718715. VAT Registration: 505779958 <a href="privacy-policy" style="color:white; margin-left: 5px; color: grey;">Privacy Policy</a></p>
+</div>
+</div>
+
+</footer>
+
+
+<a href="https://wa.me/447398129603" target="_blank" class="whatsapp-float">
+  <i class="bi bi-whatsapp"></i>
+</a>
+
+
+<script>
+const pathParts = window.location.pathname.split('/');
+const lastSegment = pathParts.filter(p => p !== "").pop(); 
+const carId = lastSegment ? lastSegment.split('-').pop() : null; 
+let currentCar;
+
+// 1. Sync Range and Number Inputs
+function setupSync(rangeId, numId) {
+    const range = document.getElementById(rangeId);
+    const num = document.getElementById(numId);
+    if (!range || !num) return;
+    range.oninput = () => num.value = range.value;
+    num.oninput = () => range.value = num.value;
+}
+
+// 2. Tab Switching Logic
+function initTabs() {
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.onclick = () => {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.tab-content').forEach(c => c.style.display = c.id === btn.dataset.tab ? 'block' : 'none');
+        };
+    });
+}
+
+// 3. Fetch Lenders from API
+async function fetchLenders(car, deposit, mileage, term) {
+    const output = document.getElementById('resOutput');
+    output.innerHTML = "<div class='loading'>Calculating live rates...</div>";
+
+    try {
+        const res = await fetch('/api/ivendi/quote', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                registration: car.id,
+                price: car.price,
+                deposit: deposit,
+                term: term,
+                mileage: car.mileage || 10000
+            })
+        });
+
+        const data = await res.json();
+        if (!data.products || data.products.length === 0) {
+            output.innerHTML = "<p>No live rates found. Contact us for a custom quote.</p>";
+            return;
+        }
+
+        output.innerHTML = ''; 
+        data.products.forEach(p => {
+            const quote = p.productQuote;
+            const funder = p.funder;
+            const card = document.createElement('div');
+            card.innerHTML = `
+                <div class="lender-row" style="display:flex; justify-content:space-between; align-items:center; border:1px solid #333; background:#222; padding:15px; margin-bottom:10px; border-radius:8px;">
+                    <div>
+                        <img src="${funder.logoUrl || ''}" style="height:25px; filter: brightness(0) invert(1); margin-bottom:5px;">
+                        <p style="margin:0; font-weight:bold; color:white;">${funder.name}</p>
+                    </div>
+                    <div style="text-align:right">
+                        <h2 style="margin:0; color:#e63946;">£${quote.figures.monthlyPayment.toFixed(2)}<span style="font-size:12px; color:#888;"> p/m</span></h2>
+                        <p style="margin:0; font-size:12px; color:#888;">${quote.figures.apr}% APR | ${quote.figures.term} Months</p>
+                    </div>
+                </div>
+            `;
+            output.appendChild(card);
+        });
+    } catch (err) {
+        output.innerHTML = "Finance calculation unavailable.";
+    }
+}
+
+// 4. Load Page Data & Initialize Swiper
+async function loadVehicle() {
+    try {
+        const res = await fetch('/api/stock');
+        const stock = await res.json();
+        const car = stock.find(c => c.id === carId);
+        
+        if (!car) {
+            document.querySelector('main').innerHTML = "<h1 style='text-align:center; padding:100px;'>Vehicle not found</h1>";
+            return;
+        }
+        currentCar = car;
+
+        // --- UPDATED DYNAMIC IVENDI IFRAME LOGIC ---
+        const iframe = document.getElementById('iv-finance-widget');
+        if (iframe) {
+            const username = "avalonluxecars.com";
+            const quoteeUid = "641fd2a6-bce4-4ddf-bcff-4763e5b9938a";
+            const siteUrl = "https://avalonluxecars.com"; 
+
+            let finalImageUrl = "https://upload.wikimedia.org/wikipedia/commons/8/89/Transparent_square.svg"; // Default transparent fallback
+
+            if (car.images && car.images.length > 0) {
+                const firstImg = car.images[0];
+                // Check if it's already a full URL or a local path
+                finalImageUrl = firstImg.startsWith('http') ? firstImg : siteUrl + firstImg;
+            }
+
+            const encodedImage = encodeURIComponent(finalImageUrl);
+
+            const newSrc = `https://newvehicle.com/widgets/lib/finance-comparator-convert/?username=${username}&quoteeUid=${quoteeUid}&class=Car&condition=used&vrm=${car.id}&cashPrice=${car.price}&currentOdometerReading=${car.mileage || 10000}&vehicleImageUrl=${encodedImage}`;
+            
+            iframe.src = newSrc;
+        }
+        // --- END IFRAME LOGIC ---
+
+        // UI Mapping
+        document.getElementById('carTitle').innerText = `${car.make} ${car.model}`;
+        document.getElementById('carPrice').innerText = car.price.toLocaleString();
+        document.getElementById('carMileage').innerText = (car.mileage || 0).toLocaleString();
+        document.getElementById('carTrans').innerText = car.transmission || "Manual";
+        document.getElementById('carFuel').innerText = car.fuelType || "Petrol";
+        document.getElementById('carYear').innerText = car.year || "N/A";
+        document.getElementById('carEngine').innerText = car.engineLitres || car.engineSize;
+        document.getElementById('carColour').innerText = car.colour;
+        document.getElementById('carBody').innerText = car.bodyType;
+        document.getElementById('carDesc').innerText = car.description || "No description available.";
+
+        // --- THE SWIPER IMAGE LOGIC ---
+        const mainWrapper = document.getElementById("mainImages");
+        const thumbWrapper = document.getElementById("thumbImages");
+        
+        if(car.images && car.images.length > 0) {
+            car.images.forEach(img => {
+                mainWrapper.innerHTML += `<div class="swiper-slide"><img src="${img}" style="width:100%; height:100%; object-fit:cover;"></div>`;
+                thumbWrapper.innerHTML += `<div class="swiper-slide"><img src="${img}" style="width:100%; height:100%; object-fit:cover; cursor:pointer;"></div>`;
+            });
+
+            const swiperThumbs = new Swiper(".thumbSwiper", {
+                spaceBetween: 10,
+                slidesPerView: 4,
+                freeMode: true,
+                watchSlidesProgress: true,
+            });
+
+            const swiperMain = new Swiper(".mainSwiper", {
+                spaceBetween: 10,
+                navigation: {
+                    nextEl: ".swiper-button-next",
+                    prevEl: ".swiper-button-prev",
+                },
+                thumbs: {
+                    swiper: swiperThumbs,
+                },
+            });
+        }
+
+        setupSync('rangeDepP', 'numDepP'); setupSync('rangeMilP', 'numMilP');
+        setupSync('rangeDepB', 'numDepB'); setupSync('rangeMilB', 'numMilB');
+        initTabs();
+
+        document.getElementById('btnP').onclick = () => {
+            fetchLenders(currentCar, Number(document.getElementById('numDepP').value), 10000, Number(document.getElementById('termP').value));
+        };
+        
+        document.getElementById('btnB').onclick = () => {
+            fetchLenders(currentCar, Number(document.getElementById('numDepB').value), 10000, Number(document.getElementById('termB').value));
+        };
+
+        document.getElementById('btnP').click();
+
+    } catch (err) {
+        console.error("Error loading vehicle:", err);
+    }
+}
+
+loadVehicle();
+</script>
+
+<script src="/js/script.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eligibility Check - Avalon Luxe Cars</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f7f7f7; margin: 0; padding: 0; color: #111; }
+  header { background: #000; color: #fff; padding: 2rem; text-align: center; }
+  header h1 { margin: 0; font-size: 2rem; }
+  main { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+  .car-details { background: #fff; padding: 1.5rem; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+  .car-info { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .car-info p { margin: 0.25rem 0; }
+  form { background: #fff; padding: 1.5rem; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+  label { display: block; margin: 0.5rem 0 0.25rem; }
+  input, select { width: 100%; padding: 0.5rem; margin-bottom: 0.5rem; }
+  button { background: #e60023; color: #fff; border: none; padding: 0.75rem 1.5rem; font-size: 1rem; cursor: pointer; border-radius: 5px; }
+  #formResponse { margin-top: 1rem; font-weight: bold; }
+  h3 { margin-top: 1.5rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Eligibility Check</h1>
+</header>
+
+<main>
+  <div class="car-details" id="carDetails">
+    <h2 id="carTitle">Tesla Model S (2022)</h2>
+    <div class="car-info">
+      <p><strong>Mileage:</strong> <span id="carMileage">10,000 miles</span></p>
+      <p><strong>Price:</strong> £<span id="carPrice">75,000</span></p>
+      <p><strong>Body Type:</strong> <span id="carBody">Sedan</span></p>
+      <p><strong>Fuel Type:</strong> <span id="carFuel">Electric</span></p>
+      <p><strong>Transmission:</strong> <span id="carTrans">Automatic</span></p>
+      <p><strong>Doors:</strong> <span id="carDoors">4</span></p>
+      <p><strong>VIN:</strong> <span id="carVIN">5YJSA1E26HF000001</span></p>
+    </div>
+  </div>
+
+  <form id="eligibilityForm">
+    <h3>Personal Details</h3>
+    <label>Title</label>
+    <select name="title" required>
+      <option>Mr</option>
+      <option>Mrs</option>
+      <option>Ms</option>
+      <option>Dr</option>
+    </select>
+
+    <label>First Name</label>
+    <input type="text" name="firstName" required>
+
+    <label>Last Name</label>
+    <input type="text" name="lastName" required>
+
+    <label>Date of Birth</label>
+    <input type="date" name="dateOfBirth" required>
+
+    <label>Email</label>
+    <input type="email" name="email" required>
+
+    <label>Phone</label>
+    <input type="tel" name="landline">
+
+    <label>Licence Type</label>
+    <select name="licenceType">
+      <option>Full Licence</option>
+      <option>Provisional Licence</option>
+    </select>
+
+    <label>Marital Status</label>
+    <select name="maritalStatus">
+      <option>Single</option>
+      <option>Married</option>
+      <option>Divorced</option>
+      <option>Other</option>
+    </select>
+
+    <label>Number of Dependants</label>
+    <input type="number" name="noOfDependants" min="0" value="0">
+
+    <h3>Address History</h3>
+    <label>Building Number</label>
+    <input type="text" name="buildingNumber">
+    <label>Street</label>
+    <input type="text" name="street">
+    <label>Town</label>
+    <input type="text" name="postTown">
+    <label>County</label>
+    <input type="text" name="county">
+    <label>Postcode</label>
+    <input type="text" name="postcode">
+    <label>Residency Status</label>
+    <select name="residency">
+      <option>HomeOwner</option>
+      <option>Tenant</option>
+      <option>LivingWithParents</option>
+    </select>
+    <label>Months at Address</label>
+    <input type="number" name="monthsAtAddress" min="0">
+
+    <h3>Employment History</h3>
+    <label>Occupation</label>
+    <input type="text" name="occupation">
+    <label>Occupation Type</label>
+    <select name="occupationType">
+      <option>Professional</option>
+      <option>NonProfessional</option>
+      <option>SelfEmployed</option>
+    </select>
+    <label>Occupation Basis</label>
+    <select name="occupationBasis">
+      <option>FullTime</option>
+      <option>PartTime</option>
+      <option>SelfEmployed</option>
+    </select>
+    <label>Months in Job</label>
+    <input type="number" name="monthsInJob" min="0">
+
+    <button type="submit">Submit Eligibility Check</button>
+  </form>
+  <div id="formResponse"></div>
+</main>
+
+<script>
+const carData = {
+  id: "1",
+  make: "Tesla",
+  model: "Model S",
+  year: 2022,
+  mileage: 10000,
+  price: 75000,
+  body: "Sedan",
+  fuel: "Electric",
+  transmission: "Automatic",
+  doors: 4,
+  vin: "5YJSA1E26HF000001"
+};
+
+// Populate car info
+document.getElementById('carTitle').textContent = `${carData.make} ${carData.model} (${carData.year})`;
+document.getElementById('carMileage').textContent = `${carData.mileage.toLocaleString()} miles`;
+document.getElementById('carPrice').textContent = carData.price.toLocaleString();
+document.getElementById('carBody').textContent = carData.body;
+document.getElementById('carFuel').textContent = carData.fuel;
+document.getElementById('carTrans').textContent = carData.transmission;
+document.getElementById('carDoors').textContent = carData.doors;
+document.getElementById('carVIN').textContent = carData.vin;
+
+// Handle form submission
+document.getElementById('eligibilityForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const formData = new FormData(e.target);
+
+  const data = {
+    quoteId: crypto.randomUUID(), // Generate unique quote ID
+    personalDetails: {
+      title: formData.get('title'),
+      firstName: formData.get('firstName'),
+      lastName: formData.get('lastName'),
+      dateOfBirth: formData.get('dateOfBirth'),
+      email: formData.get('email'),
+      licenceType: formData.get('licenceType'),
+      landline: formData.get('landline'),
+      maritalStatus: formData.get('maritalStatus'),
+      noOfDependants: formData.get('noOfDependants')
+    },
+    addressHistory: [{
+      buildingNumber: formData.get('buildingNumber'),
+      street: formData.get('street'),
+      postTown: formData.get('postTown'),
+      county: formData.get('county'),
+      postcode: formData.get('postcode'),
+      residency: formData.get('residency'),
+      monthsAtAddress: parseInt(formData.get('monthsAtAddress') || 0)
+    }],
+    employmentHistory: [{
+      occupation: formData.get('occupation'),
+      occupationType: formData.get('occupationType'),
+      occupationBasis: formData.get('occupationBasis'),
+      monthsInJob: parseInt(formData.get('monthsInJob') || 0)
+    }],
+    vehicle: {
+      id: carData.id,
+      make: carData.make,
+      model: carData.model,
+      year: carData.year,
+      price: carData.price
+    }
+  };
+
+  try {
+    const response = await fetch('/api/eligibility', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+
+    const result = await response.json();
+    document.getElementById('formResponse').textContent = result.message || 'Eligibility check submitted successfully!';
+    e.target.reset();
+  } catch (err) {
+    console.error(err);
+    document.getElementById('formResponse').textContent = 'Error submitting eligibility check.';
+  }
+});
+</script>
+
+</body>
+</html>

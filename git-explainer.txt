@@ -1,0 +1,10 @@
+GIT UPDATES
+
+Make the change on your Mac.
+
+Run git add ., git commit -m "update", and git push.
+
+Railway will handle the rest. No more manual uploading!
+
+//Generates iVendi stock on their SFTP
+node generateFeed.js

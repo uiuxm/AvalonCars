@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Avalon Admin | Vehicle Details</title>
+    <style>
+        :root { --brand-color: #ffb602; --brand-hover: #e5a302; }
+        body { font-family: 'Segoe UI', sans-serif; background: #111; color: white; padding: 50px; }
+        .form-box { max-width: 800px; margin: auto; background: #222; padding: 40px; border-radius: 15px; border: 1px solid #333; }
+        .back-link { color: #888; text-decoration: none; display: inline-block; margin-bottom: 20px; }
+        label { display: block; margin-top: 15px; color: #aaa; font-size: 0.85em; text-transform: uppercase; }
+        input, select, textarea { width: 100%; padding: 12px; margin: 8px 0; background: #111; color: white; border: 1px solid #444; border-radius: 8px; box-sizing: border-box; font-family: inherit; }
+        textarea { height: 120px; resize: vertical; }
+        .flex { display: flex; gap: 15px; }
+        .flex > div { flex: 1; }
+        button { width: 100%; padding: 15px; background: var(--brand-color); border: none; color: #111; font-weight: bold; cursor: pointer; border-radius: 8px; margin-top: 25px; font-size: 1.1em; }
+        
+        /* Sortable List Styles */
+        #sortableList { margin-top: 10px; background: #111; border-radius: 8px; padding: 10px; }
+        .sort-item { background: #333; padding: 10px; margin: 5px 0; border-radius: 4px; cursor: move; display: flex; justify-content: space-between; font-size: 0.9em; }
+        .sort-item:active { background: var(--brand-color); color: #000; }
+    </style>
+</head>
+<body>
+    <div class="form-box">
+        <a href="/admin" class="back-link">← Back to Inventory</a>
+        <h2 id="formTitle">Add Vehicle Details</h2>
+        <form id="vehicleForm">
+            <label>Registration Number</label>
+            <input type="text" id="id" placeholder="e.g. GY19XKX" required>
+
+            <div class="flex">
+                <div><label>Make</label><input type="text" id="make" required></div>
+                <div><label>Model</label><input type="text" id="model" required></div>
+            </div>
+
+            <div class="flex">
+                <div><label>Price (£)</label><input type="number" id="price" required></div>
+                <div><label>Mileage</label><input type="number" id="mileage" required></div>
+                <div><label>Year</label><input type="number" id="year" required></div>
+            </div>
+
+            <div class="flex">
+                <div>
+                    <label>Transmission</label>
+                    <select id="transmission">
+                        <option value="Manual">Manual</option>
+                        <option value="Automatic">Automatic</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Fuel Type</label>
+                    <select id="fuelType">
+                        <option value="Petrol">Petrol</option>
+                        <option value="Diesel">Diesel</option>
+                        <option value="Electric">Electric</option>
+                        <option value="Hybrid">Hybrid</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="flex">
+                <div><label>Engine Size</label><input type="text" id="engineSize" placeholder="e.g. 2.0L"></div>
+                <div><label>Colour</label><input type="text" id="colour"></div>
+                <div>
+                    <label>Body Type</label>
+                    <select id="bodyType">
+                        <option value="Hatchback">Hatchback</option>
+                        <option value="Saloon">Saloon</option>
+                        <option value="SUV">SUV</option>
+                        <option value="Coupe">Coupe</option>
+                        <option value="Convertible">Convertible</option>
+                    </select>
+                </div>
+            </div>
+
+            <label>Description</label>
+            <textarea id="description" placeholder="Full vehicle details..."></textarea>
+
+            <label>Photos (Select multiple to upload)</label>
+            <input type="file" id="imageFiles" multiple accept="image/*">
+            
+            <div id="photoOrderSection" style="display:none">
+                <label>Drag to reorder photos (Top is main photo)</label>
+                <div id="sortableList"></div>
+            </div>
+
+            <button type="submit" id="submitBtn">Save & Sync Vehicle</button>
+        </form>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const editId = urlParams.get('edit');
+        let existingImages = [];
+
+        // Load data if in Edit Mode
+        if (editId) {
+            document.getElementById('formTitle').innerText = "Edit Vehicle: " + editId;
+            document.getElementById('id').readOnly = true;
+            fetch('/api/stock').then(res => res.json()).then(cars => {
+                const car = cars.find(c => c.id === editId);
+                if (car) {
+                    Object.keys(car).forEach(key => {
+                        const el = document.getElementById(key);
+                        if (el && key !== 'images') el.value = car[key];
+                    });
+                    existingImages = car.images || [];
+                    renderSortableList();
+                }
+            });
+        }
+
+        // Handle reordering filenames
+        function renderSortableList() {
+            const list = document.getElementById('sortableList');
+            document.getElementById('photoOrderSection').style.display = 'block';
+            list.innerHTML = '';
+            existingImages.forEach((img, index) => {
+                const item = document.createElement('div');
+                item.className = 'sort-item';
+                item.draggable = true;
+                item.innerHTML = `<span>${img.split('-').pop()}</span> <span>↕</span>`;
+                item.dataset.index = index;
+                
+                item.ondragstart = e => e.dataTransfer.setData('text/plain', index);
+                item.ondragover = e => e.preventDefault();
+                item.ondrop = e => {
+                    const fromIndex = e.dataTransfer.getData('text/plain');
+                    const toIndex = index;
+                    const movedItem = existingImages.splice(fromIndex, 1)[0];
+                    existingImages.splice(toIndex, 0, movedItem);
+                    renderSortableList();
+                };
+                list.appendChild(item);
+            });
+        }
+
+        document.getElementById('vehicleForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.innerText = "Syncing...";
+
+            const formData = new FormData();
+            const carDetails = {
+                id: document.getElementById('id').value.toUpperCase().replace(/\s/g, ''),
+                make: document.getElementById('make').value,
+                model: document.getElementById('model').value,
+                price: parseFloat(document.getElementById('price').value),
+                mileage: parseInt(document.getElementById('mileage').value),
+                year: parseInt(document.getElementById('year').value),
+                transmission: document.getElementById('transmission').value,
+                fuelType: document.getElementById('fuelType').value,
+                engineSize: document.getElementById('engineSize').value,
+                colour: document.getElementById('colour').value,
+                bodyType: document.getElementById('bodyType').value,
+                description: document.getElementById('description').value,
+                images: existingImages // Send the sorted existing images
+            };
+
+            formData.append('carDetails', JSON.stringify(carDetails));
+            const files = document.getElementById('imageFiles').files;
+            for(let i=0; i < files.length; i++) {
+                formData.append('carImages', files[i]);
+            }
+
+            const res = await fetch('/api/admin/add-car', { method: 'POST', body: formData });
+            if(res.ok) window.location.href = '/admin';
+            else { alert("Save failed"); btn.disabled = false; }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+/* Keep your existing styles */
+body{background:#f7f7f7;margin:0;color:#111}
+header{background:#000;color:#fff;padding:2rem;text-align:center}
+main{max-width:100%;margin:2rem auto;padding:0 1rem}
+.car-gallery img{width:100%;max-height: fit-content;object-fit:cover;margin-bottom:1rem;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,0.1)}
+.card{border-radius:0px; margin-bottom:2rem}
+.car-info{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+.tab-btns{display:flex;gap:1rem;margin-bottom:1rem}
+.tab-btn {
+    padding: 0.7rem 1.5rem;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 0px;
+    border: none;
+    font-weight: 100;
+    font-size: 16px;
+    border: #cecece solid 0.8px;
+}.tab-btn.active{background:#e60023;color:#fff}
+.tab-content{display:none}
+label{display:block;margin-top:15px;font-weight:bold}
+input[type="range"]{width:100%;margin:10px 0;cursor:pointer}
+input[type="number"], select {
+    width: 100%;
+    padding: 0.6rem;
+    margin-top: 5px;
+    border: none;
+    border-radius: 5px;
+    box-sizing: border-box;
+    background: transparent;
+    font-size: 20px;
+    padding-left: 0;
+}.calc-btn{background:#e60023;color:#fff;border:none;padding:1rem;width:100%;margin-top:1.5rem;cursor:pointer;font-size:1rem;border-radius:5px;font-weight:bold}
+.lender-card{display:flex;justify-content:space-between;align-items:center;padding:1.5rem;border:1px solid #eee;border-radius:8px;margin-top:1rem}
+.lender-logo{max-width:140px;height:auto}
+.price-tag{font-size:1.8rem;color:#e60023;font-weight:bold}
+.car-gallery{
+    margin-bottom:2rem;
+}
+
+.mainSwiper{
+    width:100%;
+    height:fit-content;
+    margin-bottom:12px;
+}
+
+.mainSwiper img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:0px;
+}
+
+.thumbSwiper{
+    height:90px;
+}
+
+.thumbSwiper .swiper-slide{
+    width:120px;
+    height:90px;
+    opacity:0.5;
+    cursor:pointer;
+}
+
+.thumbSwiper .swiper-slide-thumb-active{
+    opacity:1;
+}
+
+.thumbSwiper img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:0px;
+}
+.lenders{
+    padding: 25px;
+    background: white;
+}
+
+/* Ensure everything calculates width including padding */
+* {
+    box-sizing: border-box;
+}
+
+.top-bracket {
+    display: grid;
+    /* Default: Stack 100% on mobile */
+    grid-template-columns: minmax(0, 1fr); 
+    gap: 50px;
+    width: 100%;
+    margin: 0 auto;
+}
+.car-gallery, .card {
+    width: 100%;
+    min-width: 0; /* Prevents children from pushing the width out */
+    word-wrap: break-word; /* Prevents long text from overflowing */
+}
+.card .price {
+    font-weight: 100;
+    font-size: 28px;
+    color: black;
+}
+.car-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 15px 0;
+    margin: 0;
+}
+.car-info.detail-grid p strong {
+    display: block;
+}
+input[type="range"]{
+    width:100%;
+    margin:10px 0;
+    height: 2px;
+    cursor:pointer;
+    color: black;
+    accent-color: black;
+}
+.bottom-bracket {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr); 
+    gap: 80px;
+    width: 100%;
+    margin: 0 auto;
+}
+.tab-btn.active {
+    background: #ffb602;
+    color: #fff;
+    border-radius: 0;
+    color: black;
+    font-weight: 100;
+    font-size: 16px;
+    font-weight: 900 !important;
+}
+.shade{
+    background: #eaeaea;
+    padding: 30px;
+}
+.calc-btn {
+    background: #ffb602;
+    color: black;
+    border: none;
+    padding: 1rem;
+    width: 100%;
+    margin-top: 1.5rem;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 0px;
+    font-weight: 900;    
+}
+/* Desktop layout */
+@media (min-width: 970px) {
+    .top-bracket {
+        grid-template-columns: minmax(0, 60%) minmax(0, 40%);
+    }
+    .bottom-bracket {
+        grid-template-columns: minmax(0, 40%) minmax(0, 60%);
+    }
+}
+
+/* Keep the drawer hidden and off-screen by default */
+.drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0);
+    visibility: hidden;
+    transition: 0.4s ease;
+    z-index: 9999;
+}
+
+.drawer-content {
+    position: absolute;
+    top: 0; right: 0;
+    width: 400px; height: 100%;
+    background: #111;
+    padding: 40px;
+    color: white;
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* When the parent tab-slider is clicked, show the drawer */
+.tab-slider.active .drawer-overlay {
+    visibility: visible;
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.tab-slider.active .drawer-content {
+    transform: translateX(0);
+}
+.tab-slider .link {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    align-items: center;
+    color: #00557c;
+}
+.link h1{
+    text-decoration: underline dotted 0.5px;
+    text-underline-offset: 10px;
+}
+.link i{
+    font-size: 30px;
+}
+.close-drawer { float: right; cursor: pointer; }
+.tab-slider {
+    padding: 20px;
+    justify-content: space-between;
+    padding-left: 0;
+    cursor: pointer;
+}
+
+
+
+/* This targets the specific ID iVendi uses */
+@media (max-width: 970px) {
+#iv-finance-widget {
+    min-height: 2400px !important;
+}
+}

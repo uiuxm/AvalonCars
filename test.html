@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Avalon Luxe - Live Calculator Test</title>
+    <style>
+        :root { --gold: #c5a059; --bg: #0b0b0b; --card: #1a1a1a; }
+        body { background: var(--bg); color: white; font-family: sans-serif; display: flex; justify-content: center; padding-top: 50px; }
+        .calculator { background: var(--card); border: 1px solid var(--gold); padding: 40px; border-radius: 4px; width: 400px; }
+        #status { margin-top: 20px; font-size: 11px; color: #555; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <div style="color: var(--gold);">KIA TEST (GY19XKX)</div>
+        <div id="monthly-payment" style="font-size: 48px;">£--.--</div>
+        <div id="status">Checking iVendi Connection...</div>
+    </div>
+
+    <script>
+        async function loadFinance() {
+            try {
+                const response = await fetch('/api/test-finance/GY19XKX');
+                const data = await response.json();
+
+                if (!response.ok) {
+                    // Check if iVendi sent back a reason (like "Invalid API Key")
+                    console.error("iVendi Detailed Error:", data.details);
+                    throw new Error(data.error || "Failed to fetch");
+                }
+
+                document.getElementById('monthly-payment').innerText = `£${data.monthlyPayment.toFixed(2)}`;
+                document.getElementById('status').innerText = "LIVE DATA ACTIVE";
+                document.getElementById('status').style.color = "gold";
+            } catch (err) {
+                document.getElementById('status').innerText = "Finance Load Error: " + err.message;
+                document.getElementById('status').style.color = "red";
+            }
+        }
+        loadFinance();
+    </script>
+</body>
+</html>

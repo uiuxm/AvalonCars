@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="format-detection" content="telephone=no">
+<title>Find the Car of your Dreams | Avalon Luxe Cars</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" integrity="sha384-tViUnnbYAV00FLIhhi3v/dWt3Jxw4gZQcNoSCxCIFNJVCx7/D55/wXsrNIRANwdD" crossorigin="anonymous">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<style>
+form{
+width: 100%;
+margin:auto;
+}
+body{
+  background-color: white;
+}
+.form-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+}
+.form-container{
+  padding: 20px;
+  padding-top: 100px;
+  padding-bottom: 50px;
+}
+input, select, textarea{
+width:100%;
+padding:14px 6px;
+font-size:20px;
+background:#fff;
+border:none;
+border-bottom:1px solid #ccc;
+outline:none;
+transition:all .25s ease;
+}
+input:focus,
+select:focus,
+textarea:focus{
+border-bottom:1px solid #000;
+}
+textarea{
+resize:vertical;
+min-height:120px;
+grid-column:span 4;
+}
+.full{
+grid-column:span 4;
+}
+button{
+margin-top:30px;
+}
+/* mobile */
+@media (max-width:768px){
+.form-grid{
+grid-template-columns:1fr;
+}
+textarea,
+.full{
+grid-column:span 1;
+}
+}
+.head {
+  font-size: clamp(44px, 4vw, 80px);
+  color: black;
+}
+.sub{
+  color: black;
+  margin-bottom: 50px;
+  margin-top: 20px;
+  max-width: 500px;
+}
+.btn{
+  margin-left: 0;
+  margin-top: 40px;
+}
+div#success-message {
+    max-width: 500px;
+    margin: auto;
+    color: black;
+}
+/* Accordion Styling */
+.accordion-item {
+    border-bottom: 1px solid #eee;
+    margin-bottom: 10px;
+}
+.accordion-header {
+    padding: 20px;
+    background: #f3f3f3;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 22px;
+    font-weight: bold;
+    color: black;
+}
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+    padding: 0 20px;
+}
+.accordion-content.active {
+    max-height: 4000px; /* Increased for dynamic blocks */
+    padding: 20px;
+}
+strong {
+    color: #785000;
+}
+/* Status Icons */
+.success-tick { color: #198754; display: none; }
+.pending-icon { color: #ccc; }
+
+/* Dynamic History Boxes */
+.history-block {
+    grid-column: span 4;
+    background: #f8f9fa;
+    padding: 25px;
+    border-left: 5px solid #000;
+    margin-top: 20px;
+}
+.history-label { font-size: 16px; font-weight: bold; margin-bottom: 15px; display: block; color: #444; }
+
+.next-btn {
+    margin-top: 20px;
+    width: auto;
+}
+/* Disclaimer / Checkbox Styling */
+.disclaimer-box {
+    grid-column: span 4;
+    margin-top: 30px;
+    padding: 20px;
+    background: #eeefff;
+    font-size: 14px;
+    border-radius: 4px;
+    color: black;
+}
+.checkbox-container {
+    display: block;
+    position: relative;
+    padding-left: 35px;
+    cursor: pointer;
+}
+.checkbox-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+.checkmark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 20px;
+    width: 20px;
+    background-color: #eee;
+    border: 1px solid #ccc;
+}
+.checkbox-container:hover input ~ .checkmark {
+    background-color: #ccc;
+}
+.checkbox-container input:checked ~ .checkmark {
+    background-color: #99ff99;
+    border: solid blue;
+}
+@media (max-width:768px){
+    .disclaimer-box { grid-column: span 1; }
+}
+/* mobile */
+@media (max-width:768px){
+    /* Fix for iOS Date Placeholder */
+input[type="date"]:not(:focus):not(:valid):before {
+    content: attr(placeholder);
+    color: #999; /* Matches your other placeholders */
+    width: 100%;
+}
+
+/* Hide the placeholder text once the user clicks or selects a date */
+input[type="date"]:focus:before,
+input[type="date"]:valid:before {
+    content: "";
+    width: 0;
+}
+    .form-grid, 
+    .history-block.form-grid { /* Added specific target for dynamic blocks */
+        grid-template-columns: 1fr !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+    
+    input, select, textarea {
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    textarea, .full {
+        grid-column: span 1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+<div class="burger" id="burger">
+<span></span>
+<span></span>
+<span></span>
+</div>
+<div class="logo"><a href="/home"><img src="img/logo.svg" width="100px"></a></div>
+<nav class="nav-menu">
+<a href="/home">Home</a>
+<a href="/available-cars">Available cars</a>
+<a href="/sell-your-car">Sell your car</a>
+<a href="/premium-car-finder">Premium car finder</a>
+<a href="/services">Our services</a>
+</nav>
+<a href="/contact" class="contact-btn">Contact <i class="bi bi-arrow-right-circle"></i></a>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+    <span class="mobile-close" id="mobileClose">×</span>
+    <a href="/home"><h2>Home</h2></a>
+    <a href="/available-cars"><h2>Available cars</h2></a>
+    <a href="/sell-your-car.html"><h2>Sell your car</h2></a>
+    <a href="/premium-car-finder"><h2>Premium car finder</h2></a>
+    <a href="/subscribe"><h2>Subscribe</h2></a>
+    <br><br>
+    <a href="/services">Our services</a>
+    <a href="tel:03301332704">Phone</a>
+    <a href="mailto:info@avalonluxecars.com">Email</a>
+    <a href="tel:07398129603">WhatsApp</a>
+    <a href="https://www.instagram.com/avalonluxecars/" target="_blank">Instagram</a>
+    <a href="https://www.facebook.com/share/1FtDKKzh3Y/?mibextid=wwXIfr" target="_blank">Facebook</a>
+    <a href="/contact">Find us</a>
+    <a href="/initial-disclosure">Initial Disclosure</a>
+</div>
+
+<div class="form-container">
+    <div id="form-wrapper">
+        <h1 class="head">Premium Car Finder</h1>
+        <p class="sub">Complete the details below. Our finance-integrated search helps us find the best vehicles suited to your budget and profile.</p>
+
+        <form id="finance-finder-form">
+            
+            <div class="accordion-item" id="section-personal">
+                <div class="accordion-header" onclick="toggleSection('personal')">
+                    <span>1. Personal Details</span>
+                    <div class="status-icons">
+                        <i class="bi bi-dash-circle pending-icon" id="pending-personal"></i>
+                        <i class="bi bi-check-circle-fill success-tick" id="tick-personal"></i>
+                    </div>
+                </div>
+                <div class="accordion-content active" id="content-personal">
+                    <div class="form-grid">
+                        <select name="title" required>
+                            <option value="" disabled selected>Title</option>
+                            <option value="MR">Mr</option>
+                            <option value="MRS">Mrs</option>
+                            <option value="MS">Ms</option>
+                            <option value="MISS">Miss</option>
+                            <option value="DR">Dr</option>
+                        </select>
+                        <input type="text" name="first_name" placeholder="First Name" required class="uppercase-input">
+                        <input type="text" name="last_name" placeholder="Last Name" required class="uppercase-input">
+                        <input type="date" name="dob" placeholder="Date of Birth" required title="Date of Birth">
+                        <input type="email" name="email" placeholder="Email Address" required>
+                        <input type="tel" name="phone" placeholder="Phone Number" required>
+                        <select name="marital_status" required>
+                            <option value="" disabled selected>Marital Status</option>
+                            <option value="SINGLE">Single</option>
+                            <option value="MARRIED">Married</option>
+                            <option value="CIVIL_PARTNER">Civil Partner</option>
+                            <option value="DIVORCED">Divorced</option>
+                        </select>
+                        <input type="number" name="dependents" placeholder="Number of Dependents" required>
+                    </div>
+                    <button type="button" class="btn solid next-btn" onclick="validateAndNext('personal', 'address')">Next: Address Details</button>
+                </div>
+            </div>
+
+            <div class="accordion-item" id="section-address">
+                <div class="accordion-header" onclick="toggleSection('address')">
+                    <span>2. Address History</span>
+                    <div class="status-icons">
+                        <i class="bi bi-dash-circle pending-icon" id="pending-address"></i>
+                        <i class="bi bi-check-circle-fill success-tick" id="tick-address"></i>
+                    </div>
+                </div>
+                <div class="accordion-content" id="content-address">
+                    <div id="address-container" class="form-grid">
+                        <div class="full"><strong>Current Address</strong></div>
+                        <input type="text" name="addr1_house" placeholder="House Number/Name" required class="uppercase-input">
+                        <input type="text" name="addr1_street" placeholder="Street" required class="uppercase-input">
+                        <input type="text" name="addr1_town" placeholder="Town/City" required class="uppercase-input">
+                        <input type="text" name="addr1_postcode" placeholder="Postcode" required class="uppercase-input">
+                        <select name="addr1_status" required>
+                            <option value="" disabled selected>Residential Status</option>
+                            <option value="HOMEOWNER">Homeowner</option>
+                            <option value="RENTING">Renting</option>
+                            <option value="LIVING_WITH_PARENTS">Living with Parents</option>
+                            <option value="COUNCIL_TENANT">Council Tenant</option>
+                        </select>
+                        <input type="number" name="addr1_years" class="addr-years-input" placeholder="Years at Address" required oninput="checkHistory('addr')">
+                    </div>
+                    <button type="button" class="btn solid next-btn" onclick="validateAndNext('address', 'occupation')">Next: Employment History</button>
+                </div>
+            </div>
+
+            <div class="accordion-item" id="section-occupation">
+                <div class="accordion-header" onclick="toggleSection('occupation')">
+                    <span>3. Employment History</span>
+                    <div class="status-icons">
+                        <i class="bi bi-dash-circle pending-icon" id="pending-occupation"></i>
+                        <i class="bi bi-check-circle-fill success-tick" id="tick-occupation"></i>
+                    </div>
+                </div>
+                <div class="accordion-content" id="content-occupation">
+                    <div id="employment-container" class="form-grid">
+                        <div class="full"><strong>Current Employment</strong></div>
+                        <select name="emp1_status" required>
+                            <option value="" disabled selected>Employment Status</option>
+                            <option value="FULL_TIME">Employed Full-Time</option>
+                            <option value="PART_TIME">Employed Part-Time</option>
+                            <option value="SELF_EMPLOYED">Self-Employed</option>
+                            <option value="RETIRED">Retired</option>
+                        </select>
+                        <input type="text" name="emp1_name" placeholder="Employer/Business Name" required class="uppercase-input">
+                        <input type="text" name="emp1_address" placeholder="Employer Address/Postcode" required>
+                        <input type="text" name="emp1_job" placeholder="Job Title" required class="uppercase-input">
+                        <input type="number" name="emp1_income" placeholder="Monthly Net Income (£)" required>
+                        <input type="number" name="emp1_years" class="emp-years-input" placeholder="Years at Job" required oninput="checkHistory('emp')">
+                    </div>
+                    <button type="button" class="btn solid next-btn" onclick="validateAndNext('occupation', 'vehicle')">Next: Vehicle Choice</button>
+                </div>
+            </div>
+
+            <div class="accordion-item" id="section-vehicle">
+                <div class="accordion-header" onclick="toggleSection('vehicle')">
+                    <span>4. Vehicle & Licence</span>
+                    <div class="status-icons">
+                        <i class="bi bi-dash-circle pending-icon" id="pending-vehicle"></i>
+                        <i class="bi bi-check-circle-fill success-tick" id="tick-vehicle"></i>
+                    </div>
+                </div>
+                <div class="accordion-content" id="content-vehicle">
+                    <div class="form-grid">
+                        <select name="licence_status" required>
+                            <option value="" disabled selected>Driving Licence Status</option>
+                            <option value="FULL_UK">Full UK Licence</option>
+                            <option value="PROVISIONAL_UK">Provisional UK Licence</option>
+                            <option value="EU">EU Licence</option>
+                            <option value="INTERNATIONAL">International Licence</option>
+                        </select>
+                        <input type="text" name="desired_car" placeholder="What car are you looking for?" required class="full uppercase-input">
+                        <input type="number" name="car_year" placeholder="Year of Car (e.g. 2022)" required class="full">
+                        <textarea name="additional_info" placeholder="Any specific requirements or deposit amount?"></textarea>
+                    </div>
+                    <button type="button" class="btn solid next-btn" onclick="validateAndNext('vehicle', 'banking')">Next: Bank Details</button>
+                </div>
+            </div>
+
+            <div class="accordion-item" id="section-banking">
+                <div class="accordion-header" onclick="toggleSection('banking')">
+                    <span>5. Bank Details</span>
+                    <div class="status-icons">
+                        <i class="bi bi-dash-circle pending-icon" id="pending-banking"></i>
+                        <i class="bi bi-check-circle-fill success-tick" id="tick-banking"></i>
+                    </div>
+                </div>
+                <div class="accordion-content" id="content-banking">
+                    <div class="form-grid">
+                        <input type="text" name="bank_name" placeholder="Bank Name" required class="uppercase-input">
+                        <input type="text" name="bank_acc_name" placeholder="Name on Card/Account" required class="uppercase-input">
+                        <input type="text" name="bank_sort" placeholder="Sort Code" required>
+                        <input type="text" name="bank_acc_num" placeholder="Account Number" required>
+                        <input type="number" name="bank_years" placeholder="Years Banked With Them" required>
+                    </div>
+
+                    <div class="disclaimer-box">
+                        <label class="checkbox-container">
+                            <input type="checkbox" required name="consent" id="consent-checkbox">
+                            <span class="checkmark"></span>
+                            I confirm that the information provided is accurate. I understand that Avalon Luxe Cars Ltd is a credit broker, not a lender, and will use this information to conduct a soft credit search which does not affect my credit score. I have read the <a href="/privacy-policy">Privacy Policy</a>.
+                        </label>
+                    </div>
+
+                    <button type="submit" id="submit-btn" class="btn solid" disabled style="opacity: 0.2; cursor: not-allowed;">
+                        Submit Application
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div id="success-message" style="display: none; text-align: center; padding: 100px 0; opacity: 0; transition: opacity 0.5s ease;">
+        <i class="bi bi-check-circle-fill" style="font-size: 80px; color: #198754;"></i>
+        <h2 style="margin-top: 20px; font-size: 32px;">Application Received</h2>
+        <p>Your details have been securely sent. Our team will perform an initial assessment and contact you with tailored vehicle and finance options.</p>
+        <div style="margin-top: 30px;">
+            <a href="/home" class="btn outline black">Go Home</a>
+            <a href="/available-cars" class="btn solid">Available Cars</a>
+        </div>
+    </div>
+</div>
+
+<footer>
+<div class="footer-top">
+<div class="footer-logo"><a href="/home"><img src="img/logo.svg" width="100px"></a></div>
+<div class="footer-links">
+<a href="/home">Home</a>
+<a href="tel:03301332704">Phone</a>
+<a href="mailto:info@avalonluxecars.com">Email</a>
+<a href="tel:07398129603">Whatsapp</a>
+<a href="/premium-car-finder">Premium car finder</a>
+<a href="/contact">Find us</a>
+<a href="/initial-disclosure">Initial Disclosure</a>
+</div>
+<div class="footer-social">
+<a href="https://www.instagram.com/avalonluxecars/" target="_blank"><i class="bi bi-instagram"></i></a>
+<a href="https://www.facebook.com/share/1FtDKKzh3Y/?mibextid=wwXIfr" target="_blank"><i class="bi bi-facebook"></i></a>
+</div>
+</div>
+
+<div class="footer-bottom">
+<div class="sponsors">
+<span><img src="img/paypal.png" width="50px"></span>
+<span><img src="img/apple.png" width="50px"></span>
+<span><img src="img/google.png" width="50px"></span>
+<span><img src="img/mastercard.png" width="50px"></span>
+<span><img src="img/fscs.png" width="50px"></span>
+</div>
+
+<div>
+<p class="footer-txt">
+<span>ICO Number: ZA718715</span>
+<span>VAT Number: 505779958</span>
+<span>Company Number:10628156</span>
+</p>
+<p>AVALON LUXE CARS LTD 10628156 are authorised and regulated by the Financial Conduct Authority, FRN: 1040938. You can check this on the Financial Services Register by visiting the FCA’s website at register.fca.org.uk. All finance is subject to status. Terms and conditions will apply. Applicants must be 18 years or over. We act as a credit
+broker and not a lender. AVALON LUXE CARS LTD is registered with the Information Commissioners Office under number: ZA718715. VAT Registration: 505779958 <a href="privacy-policy" style="color:white; margin-left: 5px; color: grey;">Privacy Policy</a></p>
+</div>
+
+</div>
+</footer>
+
+
+<a href="https://wa.me/447398129603" target="_blank" class="whatsapp-float">
+  <i class="bi bi-whatsapp"></i>
+</a>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+/**
+ * 1. INITIALIZATION
+ */
+(function(){
+    emailjs.init("vNlZ2DHJeY31tbv39");
+})();
+
+/**
+ * 2. ACCORDION NAVIGATION
+ */
+function toggleSection(sectionId) {
+    const contents = document.querySelectorAll('.accordion-content');
+    contents.forEach(content => {
+        content.classList.remove('active');
+        content.style.maxHeight = "0"; 
+    });
+    
+    const target = document.getElementById('content-' + sectionId);
+    if (target) {
+        target.classList.add('active');
+        target.style.maxHeight = "4000px"; 
+    }
+}
+
+/**
+ * 3. DYNAMIC HISTORY LOGIC
+ */
+function checkHistory(type) {
+    const container = document.getElementById(type === 'addr' ? 'address-container' : 'employment-container');
+    const classTarget = (type === 'addr') ? '.addr-years-input' : '.emp-years-input';
+    
+    let inputs = container.querySelectorAll(classTarget);
+    let total = 0;
+    inputs.forEach(i => total += parseFloat(i.value || 0));
+
+    if (total >= 3) {
+        let currentBlocks = container.querySelectorAll('.history-block');
+        if (currentBlocks.length > 0) {
+            let lastInputVal = parseFloat(inputs[inputs.length - 1].value || 0);
+            if ((total - lastInputVal) >= 3) {
+                currentBlocks[currentBlocks.length - 1].remove();
+                checkHistory(type); 
+                return;
+            }
+        }
+    }
+
+    const lastInput = inputs[inputs.length - 1];
+    if (total < 3 && lastInput.value !== "" && parseFloat(lastInput.value) > 0) {
+        addHistoryBlock(type);
+    }
+}
+
+function addHistoryBlock(type) {
+    const container = document.getElementById(type === 'addr' ? 'address-container' : 'employment-container');
+    const block = document.createElement('div');
+    // Ensure "form-grid" is present for the mobile CSS fix to work
+    block.className = 'history-block form-grid';
+    
+    const currentCount = container.querySelectorAll(type === 'addr' ? '.addr-years-input' : '.emp-years-input').length + 1;
+
+    if(type === 'addr') {
+        block.innerHTML = `
+            <div class="full"><strong>Previous Address ${currentCount - 1}</strong></div>
+            <input type="text" name="addr${currentCount}_house" placeholder="House Number/Name" required class="uppercase-input">
+            <input type="text" name="addr${currentCount}_street" placeholder="Street" required class="uppercase-input">
+            <input type="text" name="addr${currentCount}_town" placeholder="Town/City" required class="uppercase-input">
+            <input type="text" name="addr${currentCount}_postcode" placeholder="Postcode" required class="uppercase-input">
+            <select name="addr${currentCount}_status" required>
+                <option value="" disabled selected>Residential Status</option>
+                <option value="HOMEOWNER">Homeowner</option>
+                <option value="RENTING">Renting</option>
+                <option value="LIVING_WITH_PARENTS">Living with Parents</option>
+                <option value="COUNCIL_TENANT">Council Tenant</option>
+            </select>
+            <input type="number" name="addr${currentCount}_years" class="addr-years-input" placeholder="Years at Address" required oninput="checkHistory('addr')">`;
+    } else {
+        block.innerHTML = `
+            <div class="full"><strong>Previous Employment ${currentCount - 1}</strong></div>
+            <select name="emp${currentCount}_status" required>
+                <option value="" disabled selected>Employment Status</option>
+                <option value="FULL_TIME">Employed Full-Time</option>
+                <option value="PART_TIME">Employed Part-Time</option>
+                <option value="SELF_EMPLOYED">Self-Employed</option>
+                <option value="RETIRED">Retired</option>
+            </select>
+            <input type="text" name="emp${currentCount}_name" placeholder="Employer/Business Name" required class="uppercase-input">
+            <input type="text" name="emp${currentCount}_address" placeholder="Employer Address/Postcode" required>
+            <input type="text" name="emp${currentCount}_job" placeholder="Job Title" required class="uppercase-input">
+            <input type="number" name="emp${currentCount}_income" placeholder="Monthly Net Income (£)" required>
+            <input type="number" name="emp${currentCount}_years" class="emp-years-input" placeholder="Years at Job" required oninput="checkHistory('emp')">`;
+    }
+    container.appendChild(block);
+}
+
+/**
+ * 4. SECTION VALIDATION (Removed scroll jumping)
+ */
+function validateAndNext(currentId, nextId) {
+    const currentSection = document.getElementById('content-' + currentId);
+    const inputs = currentSection.querySelectorAll('input[required], select[required]');
+    let isValid = true;
+
+    if (currentId === 'address' || currentId === 'occupation') {
+        const yearInputs = currentSection.querySelectorAll(currentId === 'address' ? '.addr-years-input' : '.emp-years-input');
+        let total = 0;
+        yearInputs.forEach(i => total += parseFloat(i.value || 0));
+        
+        if (total < 3) {
+            alert("Lenders require a minimum of 3 years history. Please provide previous details.");
+            isValid = false;
+        }
+    }
+
+    inputs.forEach(input => {
+        if (!input.value || input.value.trim() === "") {
+            isValid = false;
+            input.style.borderBottom = "2px solid #ff0000"; 
+        } else {
+            input.style.borderBottom = "1px solid #000"; 
+        }
+    });
+
+    if (isValid) {
+        document.getElementById('pending-' + currentId).style.display = "none";
+        const tick = document.getElementById('tick-' + currentId);
+        if (tick) tick.style.display = "block";
+        
+        // Removed scrollIntoView to prevent jumping on mobile
+        toggleSection(nextId);
+    }
+}
+
+/**
+ * 5. COMPLIANCE & SUBMISSION
+ */
+document.addEventListener("DOMContentLoaded", function() {
+    const consentCheckbox = document.getElementById('consent-checkbox');
+    const submitBtn = document.getElementById('submit-btn');
+
+    if (consentCheckbox && submitBtn) {
+        consentCheckbox.addEventListener('change', function() {
+            submitBtn.disabled = !this.checked;
+            submitBtn.style.opacity = this.checked ? "1" : "0.2";
+            submitBtn.style.cursor = this.checked ? "pointer" : "not-allowed";
+        });
+    }
+
+    document.getElementById("finance-finder-form").addEventListener("submit", function(e){
+        e.preventDefault();
+        const formWrapper = document.getElementById("form-wrapper");
+        const successMsg = document.getElementById("success-message");
+        submitBtn.innerText = "Processing...";
+        submitBtn.disabled = true;
+
+        emailjs.sendForm("service_n8an3f2", "template_3sey018", this)
+        .then(function() {
+            formWrapper.style.opacity = "0";
+            setTimeout(() => {
+                formWrapper.style.display = "none";
+                successMsg.style.display = "block";
+                setTimeout(() => { successMsg.style.opacity = "1"; }, 50);
+            }, 500);
+        }, function(error) {
+            alert("Submission Failed: " + JSON.stringify(error));
+            submitBtn.innerText = "Submit Application";
+            submitBtn.disabled = false;
+        });
+    });
+});
+</script>
+
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
